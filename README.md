@@ -1,0 +1,6 @@
+# CLI-Todo
+Its a CLI app that you use to say notes you like, just like a todo app
+
+So far i have
+--add : this add a title to the note
+--note : Which add to the body which is the note itself.
