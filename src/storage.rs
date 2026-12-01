@@ -41,3 +41,18 @@ pub fn search(path: &str, input: String) {
         }
     }
 }
+
+pub fn listing_all_notes(path: &str) {
+    let text = std::fs::read_to_string(&path).unwrap();
+    let json: Value = serde_json::from_str(&text).unwrap();
+
+    if let Some(items) = json.as_array() {
+        println!("Title of the Notes:");
+        for item in items {
+            match item.get("title") {
+                Some(v) => println!("{}", v),
+                None => println!("No title")
+            }
+        }
+    }
+}
