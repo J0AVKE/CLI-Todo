@@ -5,6 +5,8 @@ use note::Data;
 mod storage;
 use storage::{json_create, search, listing_all_notes};
 
+use crate::storage::delete;
+
 
 #[derive(Parser, Debug)]
 struct Args {
@@ -18,7 +20,10 @@ struct Args {
     search: Option<String>,
 
     #[arg(short, long)]
-    list: bool
+    list: bool,
+
+    #[arg(short, long)]
+    delete: Option<String>
 }
 
 fn main() {
@@ -38,5 +43,9 @@ fn main() {
     }
     if let Some(name) = args.search {
         search(&path, name);
+    }
+
+    if let Some(title) = args.delete{
+        delete(&path, &title);
     }
 }

@@ -56,3 +56,20 @@ pub fn listing_all_notes(path: &str) {
         }
     }
 }
+
+pub fn delete(path: &str, title: &str) {
+    let text = std::fs::read_to_string(&path).unwrap();
+    let mut json: Value = serde_json::from_str(&text).unwrap();
+
+    if let Some(items) = json.as_array_mut() {
+        for i in (0..items.len()).rev() {
+            if items[i]["title"]
+                .as_str()
+                .is_some_and(|t| t.eq_ignore_ascii_case(title)) {
+                items.remove(i);
+            }
+        }
+    }
+
+    std::fs::write(&path, serde_json::to_string_pretty(&json).unwrap()).unwrap();
+}
