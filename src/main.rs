@@ -3,7 +3,7 @@ use clap::Parser;
 mod note;
 use note::Data;
 mod storage;
-use storage::{file_check, json_create, search};
+use storage::{json_create, search};
 
 
 #[derive(Parser, Debug)]
@@ -22,17 +22,13 @@ fn main() {
     let args = Args::parse();
     
     let path: &str  = "data/saved_notes.json";
-    let file_exists = file_check(&path);
+    // let file_exists = file_check(&path);
     
     if let (Some(title), Some(body)) = (args.add, args.notes){
         let my_notes = Data::new(title, body);
-        let serialized = serde_json::to_string_pretty(&my_notes).unwrap();
-        if file_exists {
-            println!("The file already exists!");
-        }
-        else {
-            json_create(&path, serialized);
-        }
+        let content = json_create(&path, my_notes);
+
+        std::fs::write(&path, content).unwrap();
     }
     if let Some(name) = args.search {
         search(&path, name);

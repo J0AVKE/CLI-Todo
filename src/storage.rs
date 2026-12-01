@@ -1,19 +1,43 @@
-use serde_json::Value;
+use serde_json::{Value, json};
+use crate::note::Data;
 
-pub fn file_check(path: &str) -> bool{
+pub fn _file_check(path: &str) -> bool{
     std::fs::metadata(&path).is_ok()
 }
 
-pub fn json_create(path: &str, content: String) {
-    std::fs::write(path, content).unwrap();
+pub fn json_create(path: &str, new_notes: Data) -> String{
+
+    let mut notes: Vec<Data> = match std::fs::read_to_string(&path) {
+        Ok(content) => serde_json::from_str(&content).unwrap_or_else(|_| Vec::new()),
+        Err(_) => Vec::new(),
+    };
+
+    notes.push(new_notes);
+
+    let serialize = serde_json::to_string_pretty(&notes).unwrap();
+
+    serialize
+    // std::fs::write(path, content).unwrap();
 }
 
 pub fn search(path: &str, input: String) {
     let text = std::fs::read_to_string(path).unwrap();
     let json: Value = serde_json::from_str(&text).unwrap();
 
-    match json.get(input) {
-        Some(v) => println!("{}", v),
-        None => println!("No key like that is available")
+    // match json.get(input) {
+    //     Some(v) => println!("{}", v),
+    //     None => println!("No key like that is available")
+    // }
+    if let Some(items) = json.as_array(){
+        for item in items {
+            if item.get("title") == Some(&json!(input)) {
+                println!("Found");
+
+                match item.get("body") {
+                    Some(v) => println!("Body:\n{}", v),
+                    None => println!("Nothing noted")
+                }
+            }
+        }
     }
 }
