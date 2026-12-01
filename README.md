@@ -7,3 +7,6 @@ So far i have
 --search : This searches for a specific note but it title and prints out the note.
 --list : This command lists all the titles of your notes.
 --delete : A command that delete the notes just give it the title of the note.
+
+Know issues: "Panics if data files is missing"
+To add later: "The command to work without 'cargo run -- --command'"
